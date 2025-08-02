@@ -98,7 +98,7 @@ forge coverage --report debug
 - Solc Version: 0.8.20
 - Chain(s) to deploy contract to: Ethereum
 - ERC20s:
-  - USDC 
+  - USDC (Proxy)
   - DAI
   - LINK
   - WETH

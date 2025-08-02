@@ -10,7 +10,7 @@ contract AssetToken is ERC20 {
     error AssetToken__ExhangeRateCanOnlyIncrease(uint256 oldExchangeRate, uint256 newExchangeRate);
     error AssetToken__ZeroAddress();
 
-    using SafeERC20 for IERC20;
+    using SafeERC20 for IERC20; 
 
     /*//////////////////////////////////////////////////////////////
                             STATE VARIABLES
@@ -21,6 +21,8 @@ contract AssetToken is ERC20 {
     // The underlying per asset exchange rate
     // ie: s_exchangeRate = 2
     // means 1 asset token is worth 2 underlying tokens
+    // e underlying is like usdc
+    // e assetToken is like shares
     uint256 private s_exchangeRate;
     uint256 public constant EXCHANGE_RATE_PRECISION = 1e18;
     uint256 private constant STARTING_EXCHANGE_RATE = 1e18;
@@ -74,9 +76,12 @@ contract AssetToken is ERC20 {
     }
 
     function transferUnderlyingTo(address to, uint256 amount) external onlyThunderLoan {
+        // what happen if the usdc blacklists the contract?
+        // written the protocol could be frozen
         i_underlying.safeTransfer(to, amount);
     }
 
+    // for updating the exchange rate of assettokens
     function updateExchangeRate(uint256 fee) external onlyThunderLoan {
         // 1. Get the current exchange rate
         // 2. How big the fee is should be divided by the total supply
@@ -86,6 +91,8 @@ contract AssetToken is ERC20 {
         // newExchangeRate = oldExchangeRate * (totalSupply + fee) / totalSupply
         // newExchangeRate = 1 (4 + 0.5) / 4
         // newExchangeRate = 1.125
+        // q totalSupply would be zero?
+        // written too many storage reads -> store as a memory variable
         uint256 newExchangeRate = s_exchangeRate * (totalSupply() + fee) / totalSupply();
 
         if (newExchangeRate <= s_exchangeRate) {

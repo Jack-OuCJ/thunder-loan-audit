@@ -12,10 +12,13 @@ contract OracleUpgradeable is Initializable {
         __Oracle_init_unchained(poolFactoryAddress);
     }
 
+    // written Address State Variable Set Without Checks
     function __Oracle_init_unchained(address poolFactoryAddress) internal onlyInitializing {
         s_poolFactory = poolFactoryAddress;
     }
 
+    // q what if the price is manipulated?
+    // written you should use forked tests
     function getPriceInWeth(address token) public view returns (uint256) {
         address swapPoolOfToken = IPoolFactory(s_poolFactory).getPool(token);
         return ITSwapPool(swapPoolOfToken).getPriceOfOnePoolTokenInWeth();
