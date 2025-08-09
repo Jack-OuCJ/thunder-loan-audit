@@ -14,13 +14,13 @@ header-includes:
         \includegraphics[width=0.5\textwidth]{Classic Avatar.jpg} 
     \end{figure}
     \vspace*{2cm}
-    {\Huge\bfseries PuppyRaffle Audit Report\par}
+    {\Huge\bfseries ThunderLoan Audit Report\par}
     \vspace{1cm}
     {\Large Version 1.0\par}
     \vspace{2cm}
     {\Large\itshape Jack\par}
     \vfill
-    {\large \today\par}
+    {\large July 30, 2025\par}
 \end{titlepage}
 
 \maketitle
@@ -60,7 +60,6 @@ Lead Auditors:
     - [\[I-3\] Inconsistent Parameter Naming in initialize (Naming Inconsistency + Potential Misuse)](#i-3-inconsistent-parameter-naming-in-initialize-naming-inconsistency--potential-misuse)
     - [\[I-4\] Unused and Misspelled Custom Error ThunderLoan\_\_ExhangeRateCanOnlyIncrease (Dead Code + Naming Inconsistency)](#i-4-unused-and-misspelled-custom-error-thunderloan__exhangeratecanonlyincrease-dead-code--naming-inconsistency)
     - [\[I-5\] s\_feePrecision Not Declared as Constant (Storage Inefficiency + Accidental Modification Risk)](#i-5-s_feeprecision-not-declared-as-constant-storage-inefficiency--accidental-modification-risk)
-
 # Protocol Summary
 
 The `ThunderLoan` protocol is meant to do the following:
